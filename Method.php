@@ -54,11 +54,13 @@ final class Method extends \Df\StripeClone\Method {
 
 	/**
 	 * 2017-07-30
+	 * 2026-12-27 "Prevent TypeError when Dfe\Moip\Method::option() returns null": https://github.com/mage2pro/moip/issues/29
+	 * @used-by self::getInfoBlockType()
 	 * @used-by self::isBoleto()
 	 * @used-by self::isCard()
 	 * @used-by self::optionTitle()
 	 */
-	function option():string {return $this->iia(self::$II_OPTION);}
+	function option():string {return df_nts($this->iia(self::$II_OPTION));}
 
 	/**
 	 * 2017-08-02
