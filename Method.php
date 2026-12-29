@@ -108,11 +108,16 @@ final class Method extends \Df\StripeClone\Method {
 
 	/**
 	 * 2017-08-02
+	 * 2026-12-29
+	 * "Avoid querying payment info in Dfe\Moip\Method::titleF() when unbound":
+	 * https://github.com/mage2pro/moip/issues/30
 	 * @override
 	 * @see \Df\Payment\Method::titleF()
 	 * @used-by \Df\Payment\Method::getTitle()
 	 */
-	protected function titleF():string {return $this->optionTitle() ?: parent::titleF();}
+	protected function titleF():string {return
+		($this->hasInfoInstance() ? $this->optionTitle() : '') ?: parent::titleF()
+	;}
 
 	/**
 	 * 2017-04-11
