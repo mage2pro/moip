@@ -20,6 +20,9 @@ use ReflectionClass as RC;
  * 2026-12-29
  * "Avoid querying payment info in Dfe\Moip\Method::titleF() when unbound":
  * https://github.com/mage2pro/moip/issues/30
+ * 2026-12-31
+ * "Remove obsolete setUpBeforeClass preloading wall in Moip Method test":
+ * https://github.com/mage2pro/moip/issues/32
  */
 final class Method extends _P {
 	/**
@@ -140,18 +143,24 @@ final class Method extends _P {
 	 * 2026-12-29
 	 * "Avoid querying payment info in Dfe\Moip\Method::titleF() when unbound":
 	 * https://github.com/mage2pro/moip/issues/30
+	 * 2026-12-31
+	 * "Remove obsolete setUpBeforeClass preloading wall in Moip Method test":
+	 * https://github.com/mage2pro/moip/issues/32
 	 * @used-by self::tearDown()
 	 */
-	private static function clearOm():void {Cl::bind(function():void {OM::$_instance = null;}, null, OM::class)();}
+	private static function clearOm():void {Cl::bind(function($v):void {$p = '_instance'; OM::$$p = $v;}, null, OM::class)(null);}
 
 	/**
 	 * 2026-12-29
 	 * "Avoid querying payment info in Dfe\Moip\Method::titleF() when unbound":
 	 * https://github.com/mage2pro/moip/issues/30
+	 * 2026-12-31
+	 * "Remove obsolete setUpBeforeClass preloading wall in Moip Method test":
+	 * https://github.com/mage2pro/moip/issues/32
 	 * @used-by self::setUp()
 	 * @return IOM|null
 	 */
-	private static function readOm() {return Cl::bind(function() {return OM::$_instance;}, null, OM::class)();}
+	private static function readOm() {return Cl::bind(function() {$p = '_instance'; return OM::$$p;}, null, OM::class)();}
 
 	/**
 	 * 2026-12-29
@@ -162,24 +171,4 @@ final class Method extends _P {
 	 * @var IOM|null
 	 */
 	private $_prevOm;
-
-	/**
-	 * 2026-12-29
-	 * "Avoid querying payment info in Dfe\Moip\Method::titleF() when unbound":
-	 * https://github.com/mage2pro/moip/issues/30
-	 * @override
-	 * @see \PHPUnit\Framework\TestCase::setUpBeforeClass()
-	 * @used-by \PHPUnit\Framework\TestCase::run()
-	 */
-	static function setUpBeforeClass():void {
-		class_exists(M::class);
-		class_exists(OM::class);
-		class_exists(RequestHttp::class);
-		class_exists(State::class);
-		interface_exists(IConfig::class);
-		interface_exists(II::class);
-		interface_exists(IOM::class);
-		interface_exists(IOMConfig::class);
-		interface_exists(IRequest::class);
-	}
 }
